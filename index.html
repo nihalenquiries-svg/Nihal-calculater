@@ -1,0 +1,217 @@
+<!doctype html><html><head></head><body><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+        font-family:'Baloo 2',cursive !important;
+        }
+
+        body{
+            margin:0;
+                height:100vh;
+                    display:flex;
+                        flex-direction:column;
+                            justify-content:space-between;
+                                background:linear-gradient(135deg,#000,#222);
+                                    color:#fff;
+                                    }
+
+                                    body.light{
+                                        background:#f5f5f5;
+                                            color:#000;
+                                            }
+
+                                            /* TOP */
+                                            .top{
+                                                padding:20px;
+                                                }
+
+                                                /* LOGO */
+                                                .logo{
+                                                    width:42px;
+                                                        cursor:pointer;
+                                                        }
+                                                        body.light .logo{
+                                                            filter:invert(1);
+                                                            }
+
+                                                            /* DISPLAY */
+                                                            #display{
+                                                                width:100%;
+                                                                    border:none;
+                                                                        background:transparent;
+                                                                            color:#aaa;
+                                                                                font-size:20px;
+                                                                                    text-align:right;
+                                                                                        outline:none;
+                                                                                        }
+
+                                                                                        #result{
+                                                                                            width:100%;
+                                                                                                border:none;
+                                                                                                    background:transparent;
+                                                                                                        color:#fff;
+                                                                                                            font-size:48px;
+                                                                                                                font-weight:700;
+                                                                                                                    text-align:right;
+                                                                                                                    }
+
+                                                                                                                    body.light #result{
+                                                                                                                        color:#000;
+                                                                                                                        }
+
+                                                                                                                        /* KEYPAD */
+                                                                                                                        .keypad{
+                                                                                                                            padding:15px;
+                                                                                                                                backdrop-filter:blur(20px);
+                                                                                                                                    background:rgba(255,255,255,0.08);
+                                                                                                                                        border-top-left-radius:25px;
+                                                                                                                                            border-top-right-radius:25px;
+                                                                                                                                            }
+
+                                                                                                                                            body.light .keypad{
+                                                                                                                                                background:rgba(0,0,0,0.05);
+                                                                                                                                                }
+
+                                                                                                                                                /* GRID */
+                                                                                                                                                .grid{
+                                                                                                                                                    display:grid;
+                                                                                                                                                        grid-template-columns:repeat(4,1fr);
+                                                                                                                                                            gap:12px;
+                                                                                                                                                            }
+
+                                                                                                                                                            /* BUTTONS */
+                                                                                                                                                            button{
+                                                                                                                                                                height:70px;
+                                                                                                                                                                    border:none;
+                                                                                                                                                                        border-radius:18px;
+                                                                                                                                                                            font-size:20px;
+                                                                                                                                                                                font-weight:700;
+                                                                                                                                                                                    color:#fff;
+                                                                                                                                                                                        background:rgba(255,255,255,0.08);
+                                                                                                                                                                                            cursor:pointer;
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                            body.light button{
+                                                                                                                                                                                                background:#fff;
+                                                                                                                                                                                                    color:#000;
+                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                    button:active{
+                                                                                                                                                                                                        transform:scale(0.9);
+                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                        .op{
+                                                                                                                                                                                                            background:rgba(255,255,255,0.18);
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                            body.light .op{
+                                                                                                                                                                                                                background:#ddd;
+                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                .equal{
+                                                                                                                                                                                                                    background:#fff;
+                                                                                                                                                                                                                        color:#000;
+                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                        body.light .equal{
+                                                                                                                                                                                                                            background:#000;
+                                                                                                                                                                                                                                color:#fff;
+                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                </style>
+                                                                                                                                                                                                                                </head>
+                                                                                                                                                                                                                                <body>
+
+                                                                                                                                                                                                                                <div class="top">
+                                                                                                                                                                                                                                    <img src="https://files.catbox.moe/qpio9j.png" class="logo" onclick="toggleMode()">
+                                                                                                                                                                                                                                        <input id="display" readonly>
+                                                                                                                                                                                                                                            <input id="result" readonly>
+                                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                            <div class="keypad">
+                                                                                                                                                                                                                                            <div class="grid">
+
+                                                                                                                                                                                                                                            <button onclick="allClear()">AC</button>
+                                                                                                                                                                                                                                            <button onclick="backspace()">⌫</button>
+                                                                                                                                                                                                                                            <button onclick="add('(')">(</button>
+                                                                                                                                                                                                                                            <button class="op" onclick="add('/')">&divide;</button>
+
+                                                                                                                                                                                                                                            <button onclick="add('7')">7</button>
+                                                                                                                                                                                                                                            <button onclick="add('8')">8</button>
+                                                                                                                                                                                                                                            <button onclick="add('9')">9</button>
+                                                                                                                                                                                                                                            <button class="op" onclick="add('*')">&times;</button>
+
+                                                                                                                                                                                                                                            <button onclick="add('4')">4</button>
+                                                                                                                                                                                                                                            <button onclick="add('5')">5</button>
+                                                                                                                                                                                                                                            <button onclick="add('6')">6</button>
+                                                                                                                                                                                                                                            <button class="op" onclick="add('-')">&minus;</button>
+
+                                                                                                                                                                                                                                            <button onclick="add('1')">1</button>
+                                                                                                                                                                                                                                            <button onclick="add('2')">2</button>
+                                                                                                                                                                                                                                            <button onclick="add('3')">3</button>
+                                                                                                                                                                                                                                            <button class="op" onclick="add('+')">+</button>
+
+                                                                                                                                                                                                                                            <button onclick="add('0')">0</button>
+                                                                                                                                                                                                                                            <button onclick="add('.')">.</button>
+                                                                                                                                                                                                                                            <button onclick="add('!')">!</button>
+                                                                                                                                                                                                                                            <button class="equal" onclick="finalCalc()">=</button>
+
+                                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                                            <script>
+                                                                                                                                                                                                                                            let display=document.getElementById("display");
+                                                                                                                                                                                                                                            let result=document.getElementById("result");
+
+                                                                                                                                                                                                                                            function add(v){
+                                                                                                                                                                                                                                                display.value+=v;
+                                                                                                                                                                                                                                                    autoCalc();
+                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                    function allClear(){
+                                                                                                                                                                                                                                                        display.value='';
+                                                                                                                                                                                                                                                            result.value='';
+                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                            function backspace(){
+                                                                                                                                                                                                                                                                display.value=display.value.slice(0,-1);
+                                                                                                                                                                                                                                                                    autoCalc();
+                                                                                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                                                                                    function autoCalc(){
+                                                                                                                                                                                                                                                                        try{
+                                                                                                                                                                                                                                                                                let exp=display.value.replace(/(\d+)!/g,(_,n)=>factorial(n));
+                                                                                                                                                                                                                                                                                        result.value=exp?eval(exp):'';
+                                                                                                                                                                                                                                                                                            }catch{
+                                                                                                                                                                                                                                                                                                    result.value='';
+                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                        }
+
+                                                                                                                                                                                                                                                                                                        function finalCalc(){
+                                                                                                                                                                                                                                                                                                            if(result.value!==''){
+                                                                                                                                                                                                                                                                                                                    display.value=result.value;
+                                                                                                                                                                                                                                                                                                                            result.value='';
+                                                                                                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                function factorial(n){
+                                                                                                                                                                                                                                                                                                                                    n=Number(n);
+                                                                                                                                                                                                                                                                                                                                        let f=1;
+                                                                                                                                                                                                                                                                                                                                            for(let i=1;i<=n;i++) f*=i;
+                                                                                                                                                                                                                                                                                                                                                return f;
+                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                function toggleMode(){
+                                                                                                                                                                                                                                                                                                                                                    document.body.classList.toggle("light");
+                                                                                                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                                                                                                    </script>
+
+                                                                                                                                                                                                                                                                                                                                                    </body>
+                                                                                                                                                                                                                                                                                                                                                    </html></body><html>
